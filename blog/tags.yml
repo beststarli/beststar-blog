@@ -32,3 +32,8 @@
   label: 旅行
   permalink: /travel
   description: 旅行游记和见闻
+
+分享:
+  label: 分享
+  permalink: /share
+  description: 内容分享
