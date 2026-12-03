@@ -1,6 +1,3 @@
-// 在这里填相册标题。键是 COS 对象路径（区分大小写，保留文件扩展名）。
-// npm run album 会在顶部补齐新增图片的路径。把右边的空字符串改成你的标题。
-
 const albumTitles: Readonly<Record<string, string>> = {
     'album/IMG_5814.jpg': '丛台公园',
     'album/IMG_5729.jpg': '捡秋',
