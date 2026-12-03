@@ -1,57 +1,53 @@
-import { cn } from '@site/src/lib/utils'
-import { useInView } from 'framer-motion'
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import type { AlbumPhoto } from '../_types'
 import styles from '../styles.module.css'
 import { thumbUrl } from './thumb'
 
+const PREVIEW_WIDTHS = [320, 480, 640, 960]
+const PREVIEW_SIZES = 'auto, (max-width: 360px) calc(100vw - 2rem), (max-width: 768px) calc((100vw - 2.5rem) / 2), (max-width: 1200px) calc((100vw - 3.2rem) / 3), 303px'
+
 interface Props {
     photo: AlbumPhoto
     index: number
+    ratio: number
     onClick: () => void
 }
 
-export default function AlbumCard({ photo, index, onClick }: Props) {
-    const [loaded, setLoaded] = useState(false)
+export default function AlbumCard({ photo, index, ratio, onClick }: Props) {
     const [error, setError] = useState(false)
-    const ref = useRef<HTMLDivElement>(null)
-    // margin: '300px' 表示卡片距离视口边缘 300px 时就开始加载，预加载更平滑
-    const isInView = useInView(ref, { once: true, margin: '300px' })
+    const preview = photo.preview ?? thumbUrl(photo.src, 480)
+    const srcSet = !photo.preview && preview !== photo.src
+        ? PREVIEW_WIDTHS.map(width => `${thumbUrl(photo.src, width)} ${width}w`).join(', ')
+        : undefined
+
+    const title = photo.title || `第 ${index + 1} 张照片`
 
     return (
-        <div
-            ref={ref}
-            className={cn(styles.card, 'group')}
+        <button
+            type="button"
+            className={styles.card}
             onClick={onClick}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onClick() }}
+            aria-label={`查看原图：${title}`}
         >
-            {/* 占位骨架 */}
-            <div
-                className={cn(styles.skeleton, loaded && styles.skeletonHidden)}
-                style={{ paddingBottom: '75%' }}
-            />
-
-            {/* 图片 — 只用缩略图 URL，省流量 */}
-            {isInView && !error && (
-                <img
-                    src={thumbUrl(photo.src)}
-                    alt={photo.title || `Photo ${index + 1}`}
-                    loading="lazy"
-                    onLoad={() => setLoaded(true)}
-                    onError={() => setError(true)}
-                    className={cn(styles.image, loaded && styles.imageLoaded)}
-                />
-            )}
-
-            {/* 加载失败占位 */}
-            {error && (
-                <div className={styles.errorFallback}>
-                    <span>⚠️</span>
-                    <span className="text-xs">加载失败</span>
-                </div>
-            )}
-        </div>
+            <span className={styles.media} style={{ aspectRatio: ratio }}>
+                {error
+                ? <span className={styles.errorFallback}>预览加载失败</span>
+                : (
+                    <img
+                        sizes={srcSet ? PREVIEW_SIZES : undefined}
+                        srcSet={srcSet}
+                        src={preview}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        onError={() => setError(true)}
+                        className={styles.image}
+                    />
+                )}
+            </span>
+            <span className={styles.caption} title={title}>
+                <span className={styles.captionText}>{title}</span>
+            </span>
+        </button>
     )
 }
