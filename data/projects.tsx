@@ -73,7 +73,7 @@ export const projects: Project[] = [
         title: '江苏省长江崩岸预警应用系统',
         description: '针对长江民主沙岸段崩岸风险预警监测与报警系统',
         preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/bengan.png',
-        website: '',
+        website: 'https://github.com/beststarli/bc-front',
         tags: ['design', 'product', 'large', 'favorite'],
         type: 'web',
     },
