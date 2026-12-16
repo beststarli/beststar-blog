@@ -144,6 +144,27 @@ article .markdown img {
   margin: 0 auto;
 }
 
+article .markdown {
+  --article-image-short-edge: 260px;
+}
+
+article .markdown img[data-article-image-orientation='portrait'] {
+  max-width: min(100%, var(--article-image-short-edge));
+  height: auto;
+}
+
+article .markdown img[data-article-image-orientation='landscape'] {
+  max-width: 100%;
+  max-height: var(--article-image-short-edge);
+  height: auto;
+}
+
+@media (max-width: 570px) {
+  article .markdown {
+    --article-image-short-edge: min(260px, 60vw);
+  }
+}
+
 article .markdown video {
   border-radius: 10px;
   display: flex;
