@@ -291,3 +291,9 @@ div[class^='announcementBar_'] {
 .prose :where(code):not( :where([class~='not-prose'], [class~='not-prose'] *))::after {
   content: '';
 }
+
+@media (min-width: 1440px) {
+  .blog-post-toc {
+    width: calc(100% + 40px);
+  }
+}

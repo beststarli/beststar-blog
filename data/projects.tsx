@@ -72,7 +72,7 @@ export const projects: Project[] = [
     {
         title: '江苏省长江崩岸预警应用系统',
         description: '针对长江民主沙岸段崩岸风险预警监测与报警系统',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/bengan.png',
+        preview: 'https://cdn.beststarli.cn/projects/bengan.png',
         website: 'https://github.com/beststarli/bc-front',
         tags: ['design', 'product', 'large', 'favorite'],
         type: 'web',
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     {
         title: '交互式水动力建模与模拟平台',
         description: '支持香港北部都会区建设的城市洪涝灾害仿真模拟系统',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/gridman.png',
+        preview: 'https://cdn.beststarli.cn/projects/gridman.png',
         website: 'https://github.com/beststarli/gridman',
         source: 'https://github.com/beststarli/gridman',
         tags: ['opensource', 'design', 'product', 'large', 'favorite'],
@@ -89,7 +89,7 @@ export const projects: Project[] = [
     {
         title: '港口水环境与生态动力学精细化模拟平台',
         description: '水动力、水质与生态多模型耦合的港口水环境仿真系统',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/condition.png',
+        preview: 'https://cdn.beststarli.cn/projects/condition.png',
         website: 'https://github.com/beststarli/water-condition-v2',
         source: 'https://github.com/beststarli/water-condition-v2',
         tags: ['opensource', 'large', 'product', 'favorite'],
@@ -98,7 +98,7 @@ export const projects: Project[] = [
     {
         title: 'AI创作者辅助生产与分发平台',
         description: '字节跳动2026工程训练营前端方向今日头条部门项目',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/AI创作者中心.png',
+        preview: 'https://cdn.beststarli.cn/projects/AI创作者中心.png',
         website: 'https://www.startiao.cn',
         source: 'https://github.com/beststarli/bytedance-train',
         tags: ['opensource', 'product', 'design', 'large', 'personal', 'favorite'],
@@ -107,7 +107,7 @@ export const projects: Project[] = [
     {
         title: '李嘉星的个人AI Agent',
         description: '基于Next.js与Vercel AI SDK构建的Agent开发架构探索Demo',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/blog/tech/agent/cover.png',
+        preview: 'https://cdn.beststarli.cn/blog/tech/agent/cover.png',
         website: 'https://www.agentstar.online/',
         source: 'https://github.com/beststarli/beststar-ai-agent',
         tags: ['opensource', 'personal', 'favorite'],
@@ -116,7 +116,7 @@ export const projects: Project[] = [
     {
         title: 'React项目脚手架',
         description: '封装了TailwindCSS, shadcn/ui, Vite, TypeScript的开箱即用React项目脚手架',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/scaffold.png',
+        preview: 'https://cdn.beststarli.cn/projects/scaffold.png',
         website: 'https://react-scaffold-orcin.vercel.app/',
         source: 'https://github.com/beststarli/react-scaffold',
         tags: ['opensource', 'personal', 'favorite'],
@@ -125,7 +125,7 @@ export const projects: Project[] = [
     {
         title: 'AutoWater洪水管网可视化演示系统',
         description: '结合洪水演进、三维地图瓦片、管道管网的可视化演示系统',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/autowater.png',
+        preview: 'https://cdn.beststarli.cn/projects/autowater.png',
         website: 'https://github.com/beststarli/AutoWaterNeo',
         source: 'https://github.com/beststarli/AutoWaterNeo',
         tags: ['opensource', 'design'],
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     {
         title: 'Verdandi描述性文本文件生成器',
         description: '为信息资源树Yggdrail服务的Schema和Component描述JSON文件生成器',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/verdandi.png',
+        preview: 'https://cdn.beststarli.cn/projects/verdandi.png',
         website: 'https://github.com/beststarli/verdandi',
         source: 'https://github.com/beststarli/verdandi',
         tags: ['opensource', 'personal'],
@@ -143,7 +143,7 @@ export const projects: Project[] = [
     {
         title: 'OpenGMS介绍页',
         description: '基于React和TailwindCSS搭建的前端技术栈练习Demo',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/ogmsintro.png',
+        preview: 'https://cdn.beststarli.cn/projects/ogmsintro.png',
         website: 'https://ogms-intro.vercel.app/',
         source: 'https://github.com/beststarli/ogms-intro',
         tags: ['opensource', 'personal', 'design'],
@@ -152,7 +152,7 @@ export const projects: Project[] = [
     {
         title: '个人留言板',
         description: '基于Vue和TailwindCSS搭建的留言板,学习从前端到后端再到部署全流程',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/liuyan.png',
+        preview: 'https://cdn.beststarli.cn/projects/liuyan.png',
         website: 'https://github.com/beststarli/comments-vue',
         source: 'https://github.com/beststarli/comments-vue',
         tags: ['opensource', 'personal', 'design'],
@@ -161,7 +161,7 @@ export const projects: Project[] = [
     {
         title: '天气查询Agent',
         description: '基于自编写的ReAct最小可实现架构构建的天气查询Agent',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/weather.png',
+        preview: 'https://cdn.beststarli.cn/projects/weather.png',
         website: 'https://github.com/beststarli/weather-agent',
         source: 'https://github.com/beststarli/weather-agent',
         tags: ['opensource', 'personal'],
@@ -170,7 +170,7 @@ export const projects: Project[] = [
     {
         title: 'React手撕Demo',
         description: '针对常见的React手撕题的练习Demo，包括组件效果展示与源码',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/reactdemo.png',
+        preview: 'https://cdn.beststarli.cn/projects/reactdemo.png',
         website: 'https://react-demo-phi-beryl.vercel.app/',
         source: 'https://github.com/beststarli/react-demo',
         tags: ['opensource', 'personal', 'design', 'favorite'],
@@ -179,7 +179,7 @@ export const projects: Project[] = [
     {
         title: 'Webpack原理与操作Demo',
         description: '针对Webpack原理与操作练习的Demo',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/webpackdemo.png',
+        preview: 'https://cdn.beststarli.cn/projects/webpackdemo.png',
         website: 'https://webpack-demo-omega.vercel.app/',
         source: 'https://github.com/beststarli/webpack-demo',
         tags: ['opensource', 'personal', 'design', 'favorite'],
@@ -188,7 +188,7 @@ export const projects: Project[] = [
     {
         title: 'React原理全景',
         description: '从一次setState出发理解React的底层原理',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/react教程.png',
+        preview: 'https://cdn.beststarli.cn/projects/react教程.png',
         website: 'https://react-internals-guide.vercel.app/01-foundations/intro.html',
         source: 'https://github.com/beststarli/react-internals-guide',
         tags: ['opensource', 'personal', 'design', 'favorite'],
@@ -197,7 +197,7 @@ export const projects: Project[] = [
     {
         title: '双token无感刷新demo',
         description: '基于React、Express、PostgreSQL实现的双token无感刷新验证Demo',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/doubleToken.png',
+        preview: 'https://cdn.beststarli.cn/projects/doubleToken.png',
         website: 'https://github.com/beststarli/double-token-demo',
         source: 'https://github.com/beststarli/double-token-demo',
         tags: ['opensource', 'personal', 'design', 'favorite'],
@@ -206,7 +206,7 @@ export const projects: Project[] = [
     {
         title: '携程前端训练营作业',
         description: '携程集团第五期前端训练营大师课课后作业',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/projects/trip.png',
+        preview: 'https://cdn.beststarli.cn/projects/trip.png',
         website: 'https://github.com/beststarli/trip-master',
         source: 'https://github.com/beststarli/trip-master',
         tags: ['opensource', 'personal', 'favorite'],
@@ -215,7 +215,7 @@ export const projects: Project[] = [
     {
         title: '嘉星的博客',
         description: '我的个人博客网站（即本站）',
-        preview: 'https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/blog/tech/blog/myblog.png',
+        preview: 'https://cdn.beststarli.cn/blog/tech/blog/myblog.png',
         website: 'https://www.beststarli.cn/',
         source: 'https://github.com/beststarli/beststar-blog',
         tags: ['opensource', 'personal', 'design', 'favorite'],

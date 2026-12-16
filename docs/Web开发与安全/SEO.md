@@ -192,7 +192,7 @@ Sitemap: https://xxxx.com/sitemap.xml
 ## 结构化数据
 结构化数据是 HTML 中标记数据的方式，有助于搜索引擎理解网站内容并引导更高质量的搜索结果，搜索引擎可以知道您的页面包含哪些信息以及如何将其呈现给用户。
 比如搜索`南京师范大学`出现的页面，红色框部分就是结构化标记的成果，从框内可以更好的了解该网站的内容，而且占据了大版面也有利于吸引用户注意。
-![SEO](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/web/seo.png)
+![SEO](https://cdn.beststarli.cn/docs/web/seo.png)
 JSON-LD 是结构化数据的一种形式，书写形式可以参考下面的这段代码，更多的 JSON-LD 款式可以参考 JSON-LD
 ```js
 <script type="application/ld+json">

@@ -37,7 +37,7 @@ yarn出现的时间是npm 3时期，yarn所解决的问题基本就是npm 5所�
 pnpm 内部使用基于内容寻址的文件系统来存储磁盘上所有的文件，这样可以做到不会出现重复安装，在项目中需要使用到依赖的时候，pnpm 只会安装一次，之后再次使用都会直接**硬链接**指向该依赖，极大节省磁盘空间，并且加快安装速度。不复制文件，只在全局仓库保存一份 npm 包的内容，包是从全局 store 硬链接到虚拟 store 的，这里的虚拟 store 就是 `node_modules/.pnpm`。这样做也不会有幽灵依赖的问题。
 
 所有的依赖都在`.pnpm`文件夹中铺平了，都是从全局 store 硬链接过来的，然后包和包之间的依赖关系是通过软链接组织的。也就是说，所有的依赖都是从全局 store 硬连接到了 `node_modules/.pnpm` 下，然后之间通过软链接来相互依赖。
-![pnpm](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/construction/pnpm.jpg)
+![pnpm](https://cdn.beststarli.cn/docs/construction/pnpm.jpg)
 
 :::info **硬链接**
 硬链接是多个文件名指向同一个文件的实际内容，而软链接（符号链接）是一个独立的文件，指向另一个文件或目录的路径。硬链接和软链接的区别在于，硬链接直接指向文件的物理位置，而软链接则是一个指向另一个文件路径的引用。

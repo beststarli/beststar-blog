@@ -7,7 +7,7 @@ date: 2026-05-18
 
 # JavaScript八股
 ## JavaScript路线图
-![路线图](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/js.png)
+![路线图](https://cdn.beststarli.cn/docs/job/js.png)
 
 ## 数据类型
 ### JavaScript数据类型
@@ -144,7 +144,7 @@ function myInstanceof(left, rigth) {
 
 根据这个原则，0.1和0.2的二进制相加再转换为十进制就是`0.30000000000000004`，所以0.1 + 0.2 !== 0.3。
 
-![双精度](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/doubleNum.png)
+![双精度](https://cdn.beststarli.cn/docs/job/doubleNum.png)
 双精度是的分为三个部分：
 - 蓝色部分：用来存储符号为（sign），用于区分正负数，0为正数，占用1位。
 - 绿色部分：用来存储指数（exponent），用来表示小数点的位置，占用11位。
@@ -459,7 +459,7 @@ console.log(p.a) // 属性a被访问了，当前值为2
 这是一个简单的响应式实现，如果要实现Vue中的响应式，需要在get中收集依赖，在set中派发更新，之所以Vue 3使用Proxy替换原本的API原因在于Proxy无需一层层递归为每个属性添加代理，一次即可完成以上操作，性能更好，并且原本的实现有一些数据更新不能监听到，但是Proxy可以完美监听到任何方式的数据改变，唯一缺陷是浏览器的兼容性不好。
 
 ## ES7
-![ES7](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/ES7.png)
+![ES7](https://cdn.beststarli.cn/docs/job/ES7.png)
 
 ## JavaScript基础
 ### map和Object的区别
@@ -1016,7 +1016,7 @@ target.addEventListener(type, listener, useCapture, wantsUntrusted)
 当访问一个对象的属性时，如果这个对象内部不存在这个属性，那么它就会去它的原型对象里找这个属性，这个原型对象又会有自己的原型，于是就这样一直找下去，也就是原型链。原型链的尽头一般都是Object.prototype，所以新建的对象能够使用toString()等方法。
 
 特点：JavaScript对象是通过引用来传递的，创建的每个新对象实体中并没有一份属于自己的原型副本。当修改原型时，与之相关的对象也会集成这一改变。
-![原型链](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/原型链.png)
+![原型链](https://cdn.beststarli.cn/docs/job/原型链.png)
 
 ### 原型修改与重写
 ```js

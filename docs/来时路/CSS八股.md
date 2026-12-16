@@ -7,7 +7,7 @@ date: 2026-05-14
 
 # CSS八股
 ## CSS路线图
-![路线图](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/CSS.png)
+![路线图](https://cdn.beststarli.cn/docs/job/CSS.png)
 
 ## CSS选择器及其优先级
 
@@ -261,9 +261,9 @@ CSS3的盒子模型有两种：标准盒子模型和IE盒子模型。使用方�
 - `box-sizing: content-box`：标准盒子模型，默认值。
 - `box-sizing: border-box`：IE盒子模型。
 
-![标准盒子模型](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/box.png)
+![标准盒子模型](https://cdn.beststarli.cn/docs/job/box.png)
 
-![IE盒子模型](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/iebox.png)
+![IE盒子模型](https://cdn.beststarli.cn/docs/job/iebox.png)
 
 盒子模型都由margin、border、padding和content四部分组成，两个盒模型的区别在于设置width和height时：
 - 标准盒模型的width和height范围只包含content。
@@ -499,7 +499,7 @@ Webpack在裸奔状态下，是不能处理CSS的，Webpack本身是一个面向
 实际使用中，css-loader的执行顺序一定安排在style-loader前面，因为完成了编译才能对CSS代码进行插入，若提前插入未编译的代码，Webpack是无法理解的。
 
 ## 如何判断元素到达可视域
-![可视域](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/可视域.png)
+![可视域](https://cdn.beststarli.cn/docs/job/可视域.png)
 - window.innerHeight：浏览器窗口的内高度，即可视区域的高度。
 - document.body.scrollTop || document.documentElement.scrollTop：页面滚动的距离，即元素距离页面顶部的距离。
 - imgs.offsetTop：元素距离页面顶部的距离,包括滚动条的距离
@@ -562,7 +562,7 @@ flex:1的效果是让项目占满剩余空间，并且在空间不足时缩小�
 
 ### flex-shrink计算公式
 flex-shrink 决定了当 flex 容器空间不足时，每个 flex 项目的缩小比例。
-![flex-shrink](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/flex-shrink.png)
+![flex-shrink](https://cdn.beststarli.cn/docs/job/flex-shrink.png)
 
 ## 响应式设计
 响应式网站设计是一个网站能够兼容多个终端，而不是为每一个终端做一个特定的版本。基本原理是通过媒体查询@media查询检测不同的设备屏幕尺寸做处理，页面头部必须有meta标签声明viewport，告诉浏览器如何控制页面的尺寸和缩放。
@@ -681,7 +681,7 @@ clear属性只有块级元素才有效，而::after等伪元素默认都是内�
 
 ## 元素层叠顺序
 层叠顺序（stacking order）表示元素发生层叠时有着特定的垂直显示顺序。
-![层叠顺序](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/层叠顺序.png)
+![层叠顺序](https://cdn.beststarli.cn/docs/job/层叠顺序.png)
 由上到下分别是：
 1. 背景和边框：建立当前层叠上下文元素的背景和边框
 2. 负z-index的子元素：按照z-index值从小到大排列
@@ -706,17 +706,17 @@ clear属性只有块级元素才有效，而::after等伪元素默认都是内�
 
 ### relative
 元素的定位永远是相对于元素自身位置的，和其他元素没关系，也不会影响其他元素。
-![relative](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/relative.png)
+![relative](https://cdn.beststarli.cn/docs/job/relative.png)
 
 ### fixed
 元素的定位是相对于window或者iframe边界的，和其他元素没有关系，但是它具有破坏性，会导致其他元素位置的变化。
-![fixed](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/fixed.png)
+![fixed](https://cdn.beststarli.cn/docs/job/fixed.png)
 
 ### absolute
 元素的定位相对前两者要复杂。如果为absolute设置了top、left，浏览器会递归查找该元素的父元素来确定它的纵向和横向的偏移量，如果找到一个设置了position为relative、absolute或fixed的父元素，就以这个父元素为参照物来定位，如果没有找到这样的父元素，就以浏览器边界为参照物来定位。
-![absolute1](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/absolute1.png)
+![absolute1](https://cdn.beststarli.cn/docs/job/absolute1.png)
 
-![absolute2](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/absolute2.png)
+![absolute2](https://cdn.beststarli.cn/docs/job/absolute2.png)
 
 ## display、float、position的关系
 1. 首先判断display属性是否为none，如果为none则position和float属性的值不影响元素最后的表现。

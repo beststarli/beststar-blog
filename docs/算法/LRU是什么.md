@@ -11,7 +11,7 @@ date: 2026-01-10
 **缓存**是我们写代码过程中常用的一种手段，是一种空间换时间的做法。就拿我们经常使用的 HTTP 协议，其中也存在强缓存和协商缓存两种缓存方式。当我们打开一个网站的时候，浏览器会查询该请求的响应头，通过判断响应头中是否有`Cache-Control`、`Last-Modified`、`ETag`等字段，来确定是否直接使用之前下载的资源缓存，而不是重新从服务器进行下载。
 
 当我们访问Github时，某些资源命中了协商缓存，服务端返回`304`状态码，还有一部分资源命中了强缓存，直接读取了本地缓存。
-![LRU-1](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/algorithm/LRU1.png)
+![LRU-1](https://cdn.beststarli.cn/docs/algorithm/LRU1.png)
 
 但是，缓存并不是无限制的，会有大小的限制。无论是我们的`cookie`（不同浏览器有所区别，一般在`4KB`左右），还是`localStorage`（和`cookie`一样，不同浏览器有所区别，有些浏览器为`5MB`，有些浏览器为`10MB`），都会有大小限制。
 
@@ -21,7 +21,7 @@ date: 2026-01-10
 LRU（Least Recently Used）即最近最少使用缓存，前端在做性能优化的时候会经常用到使用到缓存，用以空间换时间的方式来达到性能优化目标。这个算法在缓存写满的时候，会根据所有数据的访问记录，淘汰掉未来被访问几率最低的数据。也就是说该算法认为，最近被访问过的数据，在将来被访问的几率最大。
 
 最常用到的缓存库就是`lru-cache`，前端SSR框架nuxt就是使用`lru-cache`来实现其页面缓存、组件缓存和接口缓存的功能，以降低服务器cpu的负载提高SSR页面的并发数。
-![LRU-2](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/algorithm/LRU-2.png)
+![LRU-2](https://cdn.beststarli.cn/docs/algorithm/LRU-2.png)
 0. 假设我们有一块内存，一共能够存储 5 数据块；
 1. 依次向内存存入A、B、C、D、E，此时内存已经存满；
 2. 再次插入新的数据时，会将在内存存放时间最久的数据A淘汰掉；

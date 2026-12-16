@@ -34,7 +34,12 @@ function BlogPostPageContent({
       toc={
         !hideTableOfContents && toc.length > 0
           ? (
-              <TOC toc={toc} minHeadingLevel={tocMinHeadingLevel} maxHeadingLevel={tocMaxHeadingLevel} />
+              <TOC
+                className="blog-post-toc"
+                toc={toc}
+                minHeadingLevel={tocMinHeadingLevel}
+                maxHeadingLevel={tocMaxHeadingLevel}
+              />
             )
           : undefined
       }

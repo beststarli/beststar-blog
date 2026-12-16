@@ -5,7 +5,7 @@ date: 2026-03-06
 authors: [beststar]
 tags: [技术]
 keywords: [AI,Agent,技术原理]
-image: https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/blog/tech/agent/cover.png
+image: https://cdn.beststarli.cn/blog/tech/agent/cover.png
 ---
 
 本是传统派的我在读研最初便与师兄说明自己抵触参与大模型应用相关方向，觉得它不过是一种ChatBot没什么营养。如今AI又发展了两年，当自己真正站在时代的风口，只感觉手足无措，时代裹挟下的个人坚守实在愚蠢，底线突破只在一瞬之间，大呼真香。
@@ -15,11 +15,11 @@ image: https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/blog/tech/agent/cov
 ## 写在最前
 欢迎访问并使用我的[AI Agent](https://www.agentstar.online/)。
 
-![我的处女作1](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/blog/tech/agent/cover.png)
+![我的处女作1](https://cdn.beststarli.cn/blog/tech/agent/cover.png)
 > BestStar AI Agent V1.0
 
 目前经过迭代已接入[DeepSeek-V4](https://platform.deepseek.com/)，支持切换使用flash和pro模型，UI界面也进行了更新，移动端显示也已适配，不过还需要完善。
-![我的处女作2](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/blog/tech/agent/agent2.png)
+![我的处女作2](https://cdn.beststarli.cn/blog/tech/agent/agent2.png)
 > BestStar AI Agent V2.0
 
 AI发展的速度超乎了我们的想象，在读研刚进组时24年中旬，我们还在用着网页版的KIMI复制粘贴代码来写Python脚本，在这不到两年的时间里，我个人经历了KIMI、Grok、Copilot、Claude Code、Gemini、Cursor等等一些列AI相关产品，目睹着AI对产业的一次次产生的革命性影响，对它的看法也从悄然改变，从原本的抵触（本科时我从未使用过ChatGPT，当时还是3.5版本，只在做毕设写论文时用过文心一言降重）到现在的共生。
@@ -31,10 +31,10 @@ AI发展的速度超乎了我们的想象，在读研刚进组时24年中旬，�
 
 ## 基础知识补习
 在此之前，读研的一年半时间里，我没少听过这方面的名词：LangChain、LangGraph、Ollama、RAG、MCP、Skills......但这些东西都是什么我完全没有了解。AI Agent给我的第一印象就是它像是个名词学工程，没过几天就蹦出个新词，一个新名词就又是一个新技术，技术更迭速度之快以至于网友锐评：AI时代，只要你学的够慢，就可以什么都不用学。
-![学的慢](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/blog/tech/agent/slow.png)
+![学的慢](https://cdn.beststarli.cn/blog/tech/agent/slow.png)
 
 就像 OpenClaw 刚在全网爆火的时候，个人开发者争先通过 Claude Code 来帮助自己在本地部署，甚至出现腾讯深圳总部大楼下腾讯云的工程师免费帮安装 OpenClaw 的情况，被大家戏称新时代“领鸡蛋”，当然其实也是腾讯云为了推销自家的轻量级应用服务器。不过只要晚一步上手尝试，就完全不用自己尝试，现在微信、支付宝等等大厂自家的app都接入了 OpenClaw ，已经不用自己费劲部署，拿来用就行了。
-![腾讯安虾](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/blog/tech/agent/openclaw.jpg)
+![腾讯安虾](https://cdn.beststarli.cn/blog/tech/agent/openclaw.jpg)
 
 但是为了能自己亲手搭建出一个agent应用，我觉得从头了解一遍相关概念还是有必要的，不过倒是不用过于深刻地去理解其中原理，毕竟我也不是这方面的专家，如果你想在这方面深入学习甚至以此求职，可以参考这个[仓库](https://github.com/bcefghj/ai-agent-interview-guide)。
 
@@ -83,7 +83,7 @@ Function Calling 是一种协议而不是一种技术，只是目前已基本弃
 
 这套规范就是 MCP（Multi-modal Tool Calling Protocol，多模态工具调用协议）。MCP 定义了工具的注册、参数传递和输出返回的标准化流程，使得不同的工具可以无缝接入 Agent 应用中。
 
-![MCP](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/blog/tech/agent/mcp.png)
+![MCP](https://cdn.beststarli.cn/blog/tech/agent/mcp.png)
 
 ### 复杂任务
 当任务变长变复杂，为了能够处理复杂任务，于是就有了：
@@ -108,7 +108,7 @@ Agent 是面向任务目标的智能体，它本身并不关心底层技术实�
 
 MCP 是 Agent 的“API”，Agent 通过调用第三方服务的API来与第三方服务进行交互。
 
-![AMA](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/blog/tech/agent/ama.png)
+![AMA](https://cdn.beststarli.cn/blog/tech/agent/ama.png)
 
 ### Skills
 最近（2026年3月）AI Agent领域依然较火的概念应该算是 Skills 了，Skills 是 Agent 的技能模块，指的是Agent可以执行的具体功能模块，比如查询天气、翻译文本、生成代码等。通过组合不同的技能，Agent可以完成更复杂的任务。它更像是 Agent 使用 MCP 完成一些任务时，产生的重复性工作整合成的工具包，所以事实上常说的 Skills 替代 MCP 的说法并不准确，MCP 是工具调用的协议，而 Skills 是工具调用的工具包，二者是不同层次的概念。
@@ -335,7 +335,7 @@ async function AgentLoop(question: string) {
 具体调用大模型以及规范输出的代码请参考我的[GitHub仓库](https://github.com/beststarli/weather-agent)，这里就不展开了。
 
 最终交互效果如下，这个 Agent 的交互“UI”也就是终端了。可以明显看到 Agent 在进行“观察”、“决策”、“自主执行”的过程：
-![weather1](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/blog/tech/agent/weather1.png)
+![weather1](https://cdn.beststarli.cn/blog/tech/agent/weather1.png)
 
 ## 个人Agent
 在完成了天气查询Agent的搭建后，基本对 Agent 应用开发的主体有了清晰的了解，于是决定采用成熟方案开发一个真正公网联网可用的个人Agent，来满足我个人的交互需求。
@@ -358,7 +358,7 @@ async function AgentLoop(question: string) {
 
 #### 前端UI设计
 毕竟是本人的主要工作方向，所以手搓组件还是很简单的，这里有几个卡点在于实现大模型输出内容时，始终保持聊天框处于新输出内容消息的底部，且用户的向上滚动行为不会因消息输出而重置至底部；另外就是输入框悬浮在对话框之上，通过添加边界样式模糊来掩盖对话框背景断层。前端交互UI设计如下：
-![UI](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/blog/tech/agent/cover.png)
+![UI](https://cdn.beststarli.cn/blog/tech/agent/cover.png)
 
 #### 联网搜索工具
 编写创建联网搜索工具函数`createSearchTool`，该函数接受一个Tavily API作为参数，返回一个工具对象，工具对象包含工具描述、输入格式标准以及执行函数。执行函数会根据输入的搜索关键词调用Tavily的搜索API，并返回搜索结果。

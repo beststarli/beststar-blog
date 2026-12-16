@@ -36,7 +36,7 @@ Vue2是Options API（选项API），一个逻辑会散乱在文件不同位置�
 
 Vue3的Composition API（组合式API）则很好地解决了这个问题，可将同一逻辑的内容写到一起，增强了代码的可读性、内聚性，其还提供了较为完美的逻辑复用性方案。所有逻辑在`setup`函数中，使用`ref`、`watch`等函数组织代码。
 
-![difference-1](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/vue/difference-1.png)
+![difference-1](https://cdn.beststarli.cn/docs/vue/difference-1.png)
 
 ## Setup函数
 setup函数是组合式API的入口函数，默认导出配置选项，`setup`函数声明，返回模板需要数据与函数。

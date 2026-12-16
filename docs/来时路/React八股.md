@@ -7,7 +7,7 @@ date: 2026-06-04
 
 # React八股
 ## React路线图
-![路线图](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/react.png)
+![路线图](https://cdn.beststarli.cn/docs/job/react.png)
 
 ## React Hooks
 ### useState
@@ -480,7 +480,7 @@ function ProtectedRoute({ children }) {
 React并不是将Click事件绑定到了div的真实DOM上，而是在document处监听了所有事件，当事件发生并且冒泡到document处的时候，React将事件内容封装并交由真正的处理函数运行。这样的方式不仅仅减少了内存的消耗，还能在组件挂载销毁时统一订阅和移除事件。
 
 除此之外，冒泡到document上的事件也不是原生的浏览器事件，而是由React自己实现的合成事件（SyntheticEvent）。因此如果不想要是事件冒泡的话应该调用event.preventDefault()，而不是event.stopPropagation()。
-![合成事件](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/合成事件.jpg)
+![合成事件](https://cdn.beststarli.cn/docs/job/合成事件.jpg)
 JSX上写的事件并没有绑定在对应的真实DOM上，而是通过事件代理的方式，将所有的事件都统一绑定在了document上。这样的方式不仅减少了内存消耗，还能在组件挂载销毁时统一订阅和移除事件。
 
 另外，冒泡到document上的事件也不是原生浏览器事件，而是React自己实现的合成事件（SyntheticEvent）。因此如果不想要事件冒泡的话应该调用event.preventDefault()，而不是event.stopPropagation()。
@@ -949,7 +949,7 @@ render() {
 </>
 ```
 render阶段DOM还没有生成，无法获取DOM，DOM的获取需要在pre-commit阶段和commit阶段：
-![生命周期](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/生命周期.png)
+![生命周期](https://cdn.beststarli.cn/docs/job/生命周期.png)
 
 ## 插槽Portals
 Portals提供了一种将子节点渲染到存在于父组件以外的DOM节点的优秀方案，Portals是React 16提供的官方解决方案，使得组件可以脱离父组件层级挂载在DOM树的任意位置，通俗来讲就是render出一个组件但这个组件的DOM结构并不在本组件内。
@@ -1201,7 +1201,7 @@ React.forwardRef会创建一个React组件，这个组件能够将其接受的re
 - 类组件在未来时间切片与并发模式中，由于生命周期带来的复杂度，并不易于优化。而函数组件本身轻量简单，且在Hooks的基础上提供了比原先更细粒度的逻辑组织与复用，更适应React未来的发展。
 
 ## setState调用的原理
-![setState调用](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/setState调用.png)
+![setState调用](https://cdn.beststarli.cn/docs/job/setState调用.png)
 
 1. 首先调用setState入口函数，入口函数充当分发器的角色，根据入参的不同将其分发到不同的功能函数中：
 ```jsx
@@ -1480,7 +1480,7 @@ React通常将组件生命周期分为三个阶段：
 - 挂载阶段（Mount），组件第一次在DOM树中被渲染的过程；
 - 更新过程（Update），组件状态发生变化，重新更新渲染的过程；
 - 卸载过程（Unmount），组件从DOM树中被移除的过程；
-![React生命周期](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/生命周期.png)
+![React生命周期](https://cdn.beststarli.cn/docs/job/生命周期.png)
 ### 组件挂载阶段
 挂载阶段组件被创建，然后组件实例插入到 DOM 中，完成组件的第一次渲染，该过程只会发生一次，在此阶段会依次调用以下这些方法：
 - constructor
@@ -1803,7 +1803,7 @@ const o2 = JSON.parse(JSON.stringify(this.state.obj))
 
 ## state和props触发更新的生命周期有什么区别
 ### state更新流程
-![state更新](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/state更新.png)
+![state更新](https://cdn.beststarli.cn/docs/job/state更新.png)
 这个过程当中涉及的函数：
 1. shouldComponentUpdate：当组件的state或props发生改变时，都会首先触发这个生命周期函数。它会接收两个参数：nextProps, nextState——它们分别代表传入的新props和新的state值。拿到这两个值之后，我们就可以通过一些对比逻辑来决定是否有re-render（重渲染）的必要了。如果该函数的返回值为false，则生命周期终止，反之继续；
 
@@ -1812,7 +1812,7 @@ const o2 = JSON.parse(JSON.stringify(this.state.obj))
 3. componentDidUpdate：componentDidUpdate()会在UI更新后会被立即调用。它接收prevProps（上一次的props值）作为入参，也就是说在此处我们仍然可以进行props值对比（再次说明componentWillUpdate确实鸡肋哈）。
 
 ### props更新流程
-![props更新](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/props更新.png)
+![props更新](https://cdn.beststarli.cn/docs/job/props更新.png)
 相对于state更新，props更新后唯一的区别是增加了对componentWillReceiveProps的调用。关于componentWillReceiveProps，需要知道这些事情：
 
 componentWillReceiveProps在Component接受到新的props时被触发。componentWillReceiveProps会接收一个名为nextProps的参数（对应新的props值）。该生命周期是React16废弃掉的三个生命周期之一。在它被废弃前，可以用它来比较this.props和nextProps来重新setState。在React16中，用一个类似的新生命周期getDerivedStateFromProps来代替它。
@@ -1837,7 +1837,7 @@ constructor() -> componentWillMount() -> render() -> componentDidMount()
 - react16.0以后，componentWillMount可能会被执行多次。
 
 ## React 16新生命周期
-![生命周期](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/生命周期.png)
+![生命周期](https://cdn.beststarli.cn/docs/job/生命周期.png)
 可以看出，React16自上而下地对生命周期做了另一种维度的解读：
 - Render阶段：用于计算一些必要的状态信息。这个阶段可能会被React暂停，这一点和React16引入的Fiber架构（我们后面会重点讲解）是有关的；
 - Pre-commit阶段：所谓“commit”，这里指的是“更新真正的DOM节点”这个动作。所谓Pre-commit，就是说我在这个阶段其实还并没有去更新真实的DOM，不过DOM信息已经是可以读取的了；
@@ -2495,12 +2495,12 @@ Virtual DOM本质上是JavaScript的对象，它可以很方便的跨平台操�
 
 ## React Diff算法原理
 实际上，diff 算法探讨的就是虚拟 DOM 树发生变化后，生成 DOM 树更新补丁的方式。它通过对比新旧两株虚拟 DOM 树的变更差异，将更新补丁作用于真实 DOM，以最小成本完成视图更新。
-![Diff原理](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/Diff原理.png)
+![Diff原理](https://cdn.beststarli.cn/docs/job/Diff原理.png)
 具体的流程如下：
 - 真实的 DOM 首先会映射为虚拟 DOM；
 - 当虚拟 DOM 发生变化后，就会根据差距计算生成 patch，这个 patch 是一个结构化的数据，内容包含了增加、更新、移除等；
 - 根据 patch 去更新真实的 DOM，反馈到用户的界面上。
-![Diff流程](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/Diff流程.png)
+![Diff流程](https://cdn.beststarli.cn/docs/job/Diff流程.png)
 简单的例子：
 ```jsx
 import React from 'react'
@@ -2829,16 +2829,16 @@ JavaScript中的map不会对为null或者undefined的数据进行处理，而Rea
 #### 数据请求
 由服务端请求首屏数据，而不是客户端请求首屏数据，这是"快"的一个主要原因。服务端在内网进行请求，数据响应速度快。客户端在不同网络环境进行数据请求，且外网http请求开销大，导致时间长。
 - 客户端数据请求
-![客户端渲染](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/客户端渲染.png)
+![客户端渲染](https://cdn.beststarli.cn/docs/job/客户端渲染.png)
 - 服务端数据请求
-![服务端渲染](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/服务端渲染.png)
+![服务端渲染](https://cdn.beststarli.cn/docs/job/服务端渲染.png)
 
 #### HTML渲染
 服务端渲染是先向后端服务器请求数据，然后生成完整首屏 html返回给浏览器；而客户端渲染是等js代码下载、加载、解析完成后再请求数据渲染，等待的过程页面是什么都没有的，就是用户看到的白屏。就是服务端渲染不需要等待js代码下载完成并请求数据，就可以返回一个已有完整数据的首屏页面。
 - 非SSR HTML渲染
-![非ssr渲染](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/非ssr渲染.png)
+![非ssr渲染](https://cdn.beststarli.cn/docs/job/非ssr渲染.png)
 - SSR HTML渲染
-![SSR渲染](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/ssr渲染.png)
+![SSR渲染](https://cdn.beststarli.cn/docs/job/ssr渲染.png)
 
 ## React为什么使用JSX
 JSX 是一个 JavaScript 的语法扩展，或者说是一个类似于 XML 的 ECMAScript 语法扩展。它本身没有太多的语法定义，也不期望引入更多的标准。其实 React 本身并不强制使用 JSX。在没有 JSX 的时候，React 实现一个组件依赖于使用 React.createElement 函数。代码如下：

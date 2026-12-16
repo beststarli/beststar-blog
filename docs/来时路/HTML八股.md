@@ -7,7 +7,7 @@ date: 2026-05-12
 
 # HTML八股
 ## HTML路线图
-![路线图](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/HTML.png)
+![路线图](https://cdn.beststarli.cn/docs/job/HTML.png)
 ## DOCTYPE文档类型
 是html5中一种标准通用标记语言的文档类型声明，告诉浏览器应以html或xhtml的文档类型定义来解析文档，必须声明在html第一行。
 

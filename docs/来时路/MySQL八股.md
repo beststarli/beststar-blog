@@ -133,13 +133,13 @@ EXISTS用于判断子查询是否至少能返回一行数据。它不关心子�
 - MIN(column)：返回指定列的最小值。
 
 ### SQL查询语句的执行顺序
-![SQL执行顺序](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/SQL执行顺序.jpg)
+![SQL执行顺序](https://cdn.beststarli.cn/docs/job/SQL执行顺序.jpg)
 所有的查询语句都是从FROM开始执行，在执行过程中，每个步骤都会生成一个虚拟表，这个虚拟表将作为下一个执行步骤的输入，最后一个步骤产生的虚拟表即为输出结果。
 
 ## 存储引擎
 ### 执行一条SQL请求的过程
 下面是MySQL执行一条SQL查询语句的流程：
-![SQL执行顺序](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/SQL执行顺序.jpg)
+![SQL执行顺序](https://cdn.beststarli.cn/docs/job/SQL执行顺序.jpg)
 - 连接器：建立连接、管理连接、校验用户身份
 - 查询缓存：查询语句如果命中查询缓存则直接返回，否则继续往下执行，MySQL 8.0版本已经移除了查询缓存功能。
 - 解析SQL，通过解析器对SQL查询语句进行词法分析、语法分析，然后构建语法树，方便后续模块读取表明、字段、语句类型。
@@ -188,7 +188,7 @@ MySQL可以按四个角度来分类索引：
 
 #### 数据结构
 MySQL常见存储引擎对数据结构分类的索引类型支持情况如下：
-![数据结构索引支持](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/数据结构索引支持.jpg)
+![数据结构索引支持](https://cdn.beststarli.cn/docs/job/数据结构索引支持.jpg)
 InnoDB是MySQL 5.5之后默认的存储引擎，B+树索引类型是MySQL存储引擎采用最多的。
 
 在创建表时，InnoDB存储引擎会根据不同的场景选择不同的列作为索引：
@@ -230,7 +230,7 @@ InnoDB是MySQL 5.5之后默认的存储引擎，B+树索引类型是MySQL存储�
 比如MySQL的Memory存储引擎，默认使用哈希索引。因为内存表本身是基于内存存储的，追求极致的查询速度，而这类场景通常都是简单的等值查询，比如缓存用户登录信息，通过用户ID快速查找对应的登录态、权限信息，这时候哈希索引能直接通过用户ID计算哈希表，定位到数据所在的桶，查询效率接近O(1)，比B+树索引的等值查询更快。
 
 ### MySQL聚簇索引和非聚簇索引的区别
-![聚簇索引和非聚簇索引](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/聚簇索引和非聚簇索引.jpg)
+![聚簇索引和非聚簇索引](https://cdn.beststarli.cn/docs/job/聚簇索引和非聚簇索引.jpg)
 - 数据查询：在聚簇索引中，数据行按照索引键值的顺序存储，也就是说，索引的叶子节点包含了实际的数据行。这意味着索引结构本身就是数据的物理存储结构。非聚簇索引的叶子节点不包含完整的数据行，而是包含指向数据行的指针或主键值。数据行本身存储在聚簇索引中。
 - 索引与数据关系：由于数据与索引紧密相连，当通过非聚簇索引查找数据时，可以直接从索引中获取数据行，而不需要额外的步骤去查找数据所在的位置。当通过非聚簇索引查找数据时，首先在非聚簇索引中找到对应的主键值，然后通过这个主键值回溯到聚簇索引中查找实际的数据行，这个过程称为“回表”。
 - 唯一性：聚簇索引通常是基于主键构建的，因此每个表只能有一个聚簇索引，因为数据只能有一种物理排序方式。一个表可以有多个非聚簇索引，因为他们不直接影响数据的物理存储位置。
@@ -288,7 +288,7 @@ B+树存储千万级的数据只需要3/4层就可以，这意味着从千万级
 数据页中的记录按照主键顺序组成单向链表，单向链表的特点就是插入、删除非常方便，但是检索效率不高，最差的情况下需要遍历链表上所有节点才能完成检索。
 
 因此数据页中有一个目录页，起到记录的索引作用，为了快速找到记录。页目录与记录的关系：
-![页目录与记录](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/页目录与记录.jpg)
+![页目录与记录](https://cdn.beststarli.cn/docs/job/页目录与记录.jpg)
 页目录的创建过程：
 1. 将所有的记录划分成几个组，这些记录包括最大记录和最小记录，但不包括标记为“已删除”的记录
 2. 每个记录组的最后一条记录就是组内最大的那条记录，并且最后一条记录的头信息中会存储该组一共有多少条记录，作为n_owned字段
@@ -431,19 +431,19 @@ MySQL服务端允许多个客户端连接，这意味着MySQL会出现同时处�
 
 #### 脏读
 如果一个事务读到了另一个未提交事务修改过的数据，就意味着发生了脏读现象。
-![脏读](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/脏读.jpg)
+![脏读](https://cdn.beststarli.cn/docs/job/脏读.jpg)
 假设有 A 和 B 这两个事务同时在处理，事务 A 先开始从数据库中读取小林的余额数据，然后再执行更新操作，如果此时事务 A 还没有提交事务，而此时正好事务 B 也从数据库中读取小林的余额数，那么事务 B 读取到的余额数据是刚才事务 A 更新后的数据，即使没有提交事务。
 
 因为事务 A 是还没提交事务的，也就是它随时可能发生回滚操作，如果在上面这种情况事务 A 发生了回滚，那么事务 B 刚才得到的数据就是过期的数据，这种现象就被称为脏读。
 
 #### 不可重复读
 在一个事务中多次读取同一个数据，如果出现前后两次读到的数据不一样的情况，就意味着发生了「不可重复读」现象。
-![不可重复读](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/脏读.jpg)
+![不可重复读](https://cdn.beststarli.cn/docs/job/脏读.jpg)
 假设有A和B两个事务同时在处理，事务A先开始从数据库中读取小林的余额数据，然后继续执行代码逻辑处理，在这个过程中如果事务B更新了这条数据，并提交了事务，那么当事务A再次读取该数据时，就会发现前后两次读到的数据是不一致的，这种现象称为不可重复读。
 
 #### 幻读
 在一个事务内多次查询某个符合查询条件的「记录数量」，如果出现前后两次查询到的记录数量不一样的情况，就意味着发生了「幻读」现象。
-![幻读](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/脏读.jpg)
+![幻读](https://cdn.beststarli.cn/docs/job/脏读.jpg)
 假设有A和B这两个事务同时在处理，事务A先开始从数据库查询账户余额大于100万的记录，发现共有5条，然后事务B也按相同的搜索条件也是查询出了5条记录。接下来，事务A插入了一条余额超过100万的账号，并提交了事务，此时数据库超过100万余额的账号个数就变为6。然后事务 B再次查询账户余额大于100万的记录，此时查询到的记录数量有6条，发现和前一次读到的记录数量不一样了，就感觉发生了幻觉一样，这种现象就被称为幻读。
 
 ### 哪些场景不适合脏读
@@ -523,19 +523,19 @@ MVCC允许多个事务同时读取同一行数据，而不会彼此阻塞，每�
 - 可重复读：执行第一条SELECT时，生成一个Read View，然后整个事务期间都会用这个Read View。
 
 Read View有四个重要的字段：
-![Read View](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/read-view.png)
+![Read View](https://cdn.beststarli.cn/docs/job/read-view.png)
 - m_ids：指的是创建Read View时，当前数据库中活跃事务的事务id列表，注意是个列表，活跃事务是指启动了但还没提交的事务。
 - min_trx_id：指的是创建Read View时，当前数据库中活跃事务中事务id最小的事务，也就是m_ids中的最小值。
 - max_trx_id：这个并不是m_ids中的最大值，而是创建Read View时当前数据库中应该给下一个事务的id值，也就是全局事务中最大的事务id值+1。
 - creator_trx_id：指的是创建该Read View的事务的事务id值。
 
 对于InnoDB存储引擎的数据库表，他的聚簇索引记录中都包含下面两个隐藏列：
-![InnoDB隐藏列](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/InnoDB隐藏列.jpg)
+![InnoDB隐藏列](https://cdn.beststarli.cn/docs/job/InnoDB隐藏列.jpg)
 - trx_id：当一个事务对某条聚簇索引记录进行改动时，就会把该事务的事务id记录在trx_id隐藏列中
 - roll_pointer：每次对某条聚簇索引记录进行改动时，都会把旧版本的记录写入到undo log中，然后这个隐藏列是个指针，指向每一个旧版本记录，于是就可以通过它找到修改前的记录。
 
 在创建Read View后，我们可以将记录中的trx_id划分这三种情况：
-![trx_id](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/trx_id.jpg)
+![trx_id](https://cdn.beststarli.cn/docs/job/trx_id.jpg)
 
 一个事务去访问记录的时候，除了自己的更新记录总是可见之外，还有这几种情况：
 - 如果记录的trx_id值小于Read View中的min_trx_id值，表示这个版本的记录是在创建Read View之前已经提交的事务生成的，所以该版本的记录对当前事务可见。
@@ -560,7 +560,7 @@ Read View有四个重要的字段：
 ## 锁
 ### MySQL有哪些锁
 在MySQL中根据加锁范围，可以分为全局锁、表级锁和行锁三类。
-![mysql锁](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/mysql锁.jpg)
+![mysql锁](https://cdn.beststarli.cn/docs/job/mysql锁.jpg)
 - 全局锁：通过FLUSH TABLES WITH READ LOCK语句会将整个数据库设置成只读状态，这时其他线程执行增删改或表结构修改操作都会阻塞。全局锁主要应用于做全库逻辑备份，这样在备份数据库期间，不会因为数据或表结构的更新而出现备份文件的数据与预期的不一样。
 - 表级锁：MySQL中的表级锁有以下几种：
     - 表锁：通过lock tables语句可以对表加表锁，表锁除了会限制别的线程的读写外，也会限制本线程接下来的读写操作。
@@ -617,7 +617,7 @@ bin log有3种格式类型，分别是STATEMENT、ROW和MIXED：
 
 ### undo log的作用
 undo log是一种用于撤销回退的日志，它保证了事务ACID特性中的原子性。在事务没有提交之前，MySQL会先记录更新前的数据到undo log日志文件中，当事物回滚时，可以利用undo log来进行回滚。如下图：
-![undolog回滚](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/undolog回滚.jpg)
+![undolog回滚](https://cdn.beststarli.cn/docs/job/undolog回滚.jpg)
 每当InnoDB引擎对一条记录进行增删改操作时，要把回滚时需要的信息都记录到undo log中，比如：
 - 插入一条记录时，要把这条记录的主键记录下来，这样之后回滚只需要把这个主键值对应的记录删掉就好了
 - 删除一条记录时，要把这条记录中的内容都记下来，这样之后回滚时再把由这些内容组成的记录插入回去就好了
@@ -629,7 +629,7 @@ undo log是一种用于撤销回退的日志，它保证了事务ACID特性中�
 Buffer Pool的确调高了读写效率，但是Buffer Pool是基于内存的，当发生断电重启时还没落盘的脏页数据就会丢失。为了防止断电导致数据丢失的问题，当有一条记录需要更新的时候，InnoDB引擎就会先更新内存同时标记为脏页，然后将本次对这个页的修改以redo log的形式记录下来，这个时候更新就算完成了。
 
 后续，InnoDB引擎会在适合的时候由后台线程将缓存在Buffer Pool的脏页刷新到磁盘里，这就是WAL（Write Ahead Log）机制。即先写日志再写数据页，这样就算发生断电，InnoDB引擎也可以通过redo log来恢复数据。
-![WAL](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/WAL.jpg)
+![WAL](https://cdn.beststarli.cn/docs/job/WAL.jpg)
 
 redo log是物理日志，记录了某个数据页做了什么修改，每当执行一个事务就会产生这样的一条或者多条物理日志。在事务提交时，只要先将redo log持久化到磁盘即可，可以不需要等到将缓存在Buffer Pool里的脏页数据持久化到磁盘。当系统崩溃时，虽然脏页数据没有持久化，但是redo log已经持久化，接着MySQL重启后，可以根据redo log的内容将所有数据恢复到最新的状态。
 
@@ -638,7 +638,7 @@ redo log和undo log这两种日志是属于InnoDB存储引擎的日志，他们�
 - undo log记录了此次事务开始前的数据状态，记录的是更新之前的值。
 
 事务提交之前发生了崩溃，重启后会通过undo log回滚事务；事务提交之后发生了崩溃，重启后会通过redo log来恢复数据：
-![redo和undo](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/redo和undo.jpg)
+![redo和undo](https://cdn.beststarli.cn/docs/job/redo和undo.jpg)
 所以有了redo log，再通过WAL机制，就可以保证即使数据库发生异常重启，之前已提交的记录都不会丢失，这个能力称为crash-safe崩溃恢复。可以看出，redo log保证了事务ACID中的持久性。
 
 写入redo log的方式使用了追加操作，所以磁盘操作是顺序写；而写入数据需要先找到写入位置，然后才写到磁盘，所以磁盘操作是随机写。磁盘的「顺序写」比「随机写」高效的多，因此redo log写入磁盘的开销更小。这是WAL机制的另一个优点：MySQL的写操作从磁盘的「随机写」变成了「顺序写」，提升语句的执行性能。这时因为MySQL的写操作并不是立刻更新到磁盘上的，而是先记录在日志上，然后在合适的时间再更新到磁盘上。
@@ -660,13 +660,13 @@ redo log是MySQL用于保证持久性的重要机制之一，通过以下方式�
 事务提交后，redo log和bin log都要持久化到磁盘，但是这两个是独立的逻辑，可能出现半成功的状态，这样就造成两份日志之间的逻辑不一致。在MySQL的InnoDB存储引擎中，开启bin log的情况下，MySQL会同时维护bin log与InnoDB的redo log，为了保证两个日志的一致性，MySQL使用了内部XA事务，内部XA事务由bin log作为协调者，存储引擎是参与者。
 
 当客户端执行commit语句或者自动提交的情况下，MySQL内部开启一个XA事务，分两阶段完成XA事务的提交：
-![内部XA事务](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/内部XA事务.jpg)
+![内部XA事务](https://cdn.beststarli.cn/docs/job/内部XA事务.jpg)
 图中可以看出，事务的提交有两个阶段，就是将redo log的写入拆成两个步骤：prepare和commit，中间再穿插写入bin log，具体过程如下：
 - prepare阶段：将XID（内部XA事务的ID）写入到redo log，同时将redo log对应的事务状态设置为prepare，然后将redo log持就到硬盘（innoDB_flush_log_at_trx_commit = 1的作用）
 - commit阶段：将XID写入到bin log，然后将bin log持久化到磁盘（sync_binlog = 1的作用），接着调用引擎的提交事务接口，将redo log状态调整为commit，此时该状态并不需要持久化到磁盘，只需要write到文件系统的page cache中就够了，因为只要bin log写磁盘成功，就算redo log的状态还是prepare也没有关系，一样会被认为事务已经执行成功。
 
 #### 以下AB两时刻，MySQL异常重启会出现什么现象？
-![AB时刻](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/AB时刻.jpg)
+![AB时刻](https://cdn.beststarli.cn/docs/job/AB时刻.jpg)
 不管是A时刻（redo log已写入磁盘，bin log还没写入磁盘），还是B时刻（redo log和bin log都已经写入磁盘，还没写入commit标识）发生崩溃，此时的redo log都处于prepare状态。在MySQL重启后会按顺序扫描redo log文件，碰到处于prepare状态的redo log，就拿着redo log中的XID去bin log查看是否存在这个XID：
 - 如果bin log中没有当前内部XA事务的XID，说明redo log完成刷盘，但是bin log还没有刷盘，则回滚事务。对应时刻A崩溃恢复的情况。
 - 如果bin log中有当前内部XA事务的XID，说明redo log和bin log都完成了刷盘，则提交事务。对应时刻B崩溃恢复的情况。
@@ -703,11 +703,11 @@ redo log是MySQL用于保证持久性的重要机制之一，通过以下方式�
 
 ### MySQL的两次写（Double Write Buffer）
 常见的服务器是Linux系统，Linux文件系统页的大小默认是4KB，而MySQL的数据页大小默认是16KB。MySQL程序是跑在Linux操作系统上的，需要跟操作系统交互，所以MySQL中一页数据刷入磁盘，要写4个文件系统中的页。
-![系统页](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/系统页.jpg)
+![系统页](https://cdn.beststarli.cn/docs/job/系统页.jpg)
 需要注意的是，这个操作并非原子操作，比如在写第二个系统页时如果发生宕机，就会造成“页数据损坏”。这种损坏靠redo日志是无法恢复的。Double Write Buffer的出现就是为了解决这个问题，虽然名字中带有Buffer，但实际上Double Write Buffer是内存+磁盘的机构。
-![两次写](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/两次写.jpg)
+![两次写](https://cdn.beststarli.cn/docs/job/两次写.jpg)
 Double Write Buffer的作用是，在把页写到数据文件之前，InnoDB先把他们写到一个叫Double Write Buffer（双写缓冲区）的共享表空间中，在写Double Write Buffer完成后，InnoDB才会把页写到数据文件的适当位置。如果在写页的过程中发生意外崩溃，InnoDB在稍后的恢复过程中在Double Write Buffer中查找完好的page副本用于恢复，本质上是一个最近写回的页面的备份拷贝。
-![两次写过程](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/两次写过程.jpg)
+![两次写过程](https://cdn.beststarli.cn/docs/job/两次写过程.jpg)
 由上图所示，当有页数据要刷盘时：
 - 页数据先通过memcpy函数拷贝到内存中的Double Write Buffer中，大小约2MB，Double Write Buffer分为两个区域，每次写入一个区域，每个区域大小约1MB。
 - Double Write Buffer的内存中的数据页，会fsync到Double Write Buffer的磁盘上，写两次到共享表空间中（连续存储、顺序写、性能很高），每次写1MB。
@@ -726,7 +726,7 @@ redo log本质是操作日志，用于MySQL异常崩溃恢复，是InnoDB引擎�
 ## 性能调优
 ### MySQL的Explain有什么作用
 Explain是查看SQL的执行计划的工具，主要用来分析SQL语句的执行过程，比如有没有走索引，有没有外部排序，有没有索引覆盖等等。
-![explain语句](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/explain语句.jpg)
+![explain语句](https://cdn.beststarli.cn/docs/job/explain语句.jpg)
 对于执行计划，参数有：
 - possible_keys：字段表示可能用到的索引
 - key：表示实际用的索引，如果这一项为NULL，则说明没有使用索引
@@ -780,7 +780,7 @@ MySQL的信息_schema数据库中存储了所有表的元数据，通过查询ST
 ## 架构
 ### MySQL主从复制
 MySQL的主从复制依赖于bin log，也就是记录MySQL上的所有变化并以二机制形式保存在硬盘上，复制的过程就是将bin log中的数据从主库传输到从库上。这个过程一般是异步的，也就是主库上执行事务操作的线程不会等待复制bin log的线程同步完成。
-![主从复制](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/主从复制.jpg)
+![主从复制](https://cdn.beststarli.cn/docs/job/主从复制.jpg)
 MySQL集群的主从复制过程主要有三个阶段：
 - 写入bin log：主库写bin log日志，提交事务，并更新本地存储数据。
 - 同步bin log：把bin log复制到所有从库上，每个从库把bin log写到暂存日志中。
@@ -801,7 +801,7 @@ MySQL集群的主从复制过程主要有三个阶段：
 - 分表：将单个数据库中的表拆分成多个表，每个表只负责存储一部分数据。这种数据的垂直划分能够提高查询效率，减轻单个表的压力。分表主要是为了解决单表数据量太大，导致查询性能下降的问题。
 
 分库与分表可以从垂直纵向和水平横向两个维度进行划分：
-![分库分表](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/分库分表.jpg)
+![分库分表](https://cdn.beststarli.cn/docs/job/分库分表.jpg)
 - 垂直分库：一般来说按照业务和功能的维度进行拆分，将不同业务数据分别放到不同的数据库中，核心理念是「专库专用」。按业务类型对数据分离，剥离为多个数据库，像订单、支付、会员、积分相关等表放在对应的订单库、支付库、会员库、积分库。垂直分库把一个库的压力分摊到多个库，提升了一些数据的库性能，但并没有解决由于单表数据量过大导致的性能问题，所以就需要配合后边的分表来解决。
 - 垂直分表：针对业务上字段比较多的大表进行的，一般是把业务宽表中比较独立的字段，或者不常用的字段拆分到单独的数据表中，是一种大表拆小表的模式。数据库它是以行为单位将数据加载到内存中，这样拆分以后核心表大多是访问频率较高的字段，而且字段长度也都较短，因而可以加载更多数据到内存中，减少磁盘lO，增加索引查询的命中率，进一步提升数据库性能。
 - 水平分库：是把同一个表按一定规则拆分到不同的数据库中，每个库可以位于不同的服务器上，以此实现水平扩展，是一种常见的提升数据库性能的方式。这种方案往往能解决单库存储量及性能瓶颈问题，但由于同一个表被分配在不同的数据库中，数据的访问需要额外的路由工作，因此系统的复杂度也被提升了。

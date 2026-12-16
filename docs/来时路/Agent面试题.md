@@ -43,7 +43,7 @@ MCP架构分为3层：
 - Server：最内层（真正暴露工具能力的服务）
 ```
 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'flex-start' }}>
-  <img src="https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/job/mcp3层.png" alt="mcp3层" width="640" />
+  <img src="https://cdn.beststarli.cn/docs/job/mcp3层.png" alt="mcp3层" width="640" />
 </div>
 
 2. A2A：Agent to Agent，Agent间通信协议。MCP解决的是「Agent如何调用工具」，A2A解决的是「Agent怎么与另一个Agent协作」。A2A的核心设计理念是Agent Card，每个Agent都有一张“名片”，记录了一个Agent能做什么、在做什么、需要输入什么，其他Agent读取后明白该如何与他协作。

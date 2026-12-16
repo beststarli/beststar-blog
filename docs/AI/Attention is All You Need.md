@@ -24,7 +24,7 @@ Transformer是首个完全依赖自注意力来计算输入和输出表征的转
 
 ## 架构
 Transformer遵循编码器-解码器总体架构，在编码器和解码器中均采用堆叠的自注意力机制以及逐点全连接层。
-![架构](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/ai/architecture.png)
+![架构](https://cdn.beststarli.cn/docs/ai/architecture.png)
 
 ### 编码器
 编码器由 N = 6 个相同的层堆叠而成。每个层包含两个子层。第一个是多头自注意力机制，第二个是简单的、按位置全连接的前馈网络。在这两个子层的周围分别采用残差连接，随后进行层归一化。
@@ -34,7 +34,7 @@ Transformer遵循编码器-解码器总体架构，在编码器和解码器中�
 
 ### 注意力
 注意力函数可描述为将一个查询和一组键值对映射到一个输出，其中查询、键、值和输出均为向量。输出是值的加权和，每个值的权重由查询与对应键之间的兼容性函数计算得出。
-![注意力](https://blog-1385521233.cos.ap-guangzhou.myqcloud.com/docs/ai/attention.png)
+![注意力](https://cdn.beststarli.cn/docs/ai/attention.png)
 > 左：缩放点积注意力；右：多头注意力
 
 #### 缩放点积注意力
