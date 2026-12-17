@@ -4,6 +4,8 @@ import styles from './styles.module.css'
 interface MusicPlayerProps {
   audioUrl: string
   coverUrl?: string
+  title?: string
+  artist?: string
 }
 
 function formatTime(seconds: number) {
@@ -12,7 +14,7 @@ function formatTime(seconds: number) {
   return `${minutes}:${remainder}`
 }
 
-export default function MusicPlayer({ audioUrl, coverUrl }: MusicPlayerProps) {
+export default function MusicPlayer({ audioUrl, coverUrl, title, artist }: MusicPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState(false)
   const [position, setPosition] = useState(0)
@@ -50,6 +52,13 @@ export default function MusicPlayer({ audioUrl, coverUrl }: MusicPlayerProps) {
         {coverUrl ? <img src={coverUrl} alt="" width={64} height={64} loading="lazy" /> : '♪'}
       </div>
       <div className={styles.body}>
+        {(title || artist) && (
+          <div className={styles.trackInfo}>
+            {title && <span className={styles.trackTitle}>{title}</span>}
+            {title && artist && ' - '}
+            {artist && <span className={styles.artist}>{artist}</span>}
+          </div>
+        )}
         <div className={styles.controls}>
           <button
             type="button"

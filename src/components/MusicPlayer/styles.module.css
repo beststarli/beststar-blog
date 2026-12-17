@@ -35,6 +35,24 @@
   flex: 1;
 }
 
+.trackInfo {
+  margin-bottom: 0.4rem;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trackTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.artist {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.8rem;
+}
+
 .controls {
   display: flex;
   align-items: center;
