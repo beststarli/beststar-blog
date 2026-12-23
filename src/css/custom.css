@@ -138,6 +138,16 @@ article .markdown .alert {
   border: 2px solid var(--ifm-alert-border-color);
 }
 
+.answer-block {
+  border-inline-start: var(--ifm-blockquote-border-left-width) solid var(--ifm-color-primary);
+  margin: 0 0 var(--ifm-spacing-vertical);
+  padding: var(--ifm-blockquote-padding-vertical) var(--ifm-blockquote-padding-horizontal);
+}
+
+.answer-block > :last-child {
+  margin-bottom: 0;
+}
+
 article .markdown img {
   border-radius: 10px;
   display: flex;
